@@ -423,3 +423,55 @@ body:not([data-view="landing"]) .scroll-line { display: none; }
   .site-header .identity-mark { animation: mark-in .8s cubic-bezier(.34,1.56,.64,1) both; }
   @keyframes mark-in { from { transform: rotate(-90deg) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 }
+
+#themeToggle { display: inline-grid; place-items: center; flex: none; min-width: 36px; padding-inline: 6px; }
+#themeToggle .theme-sun, .dark-theme #themeToggle .theme-moon { display: none; }
+.dark-theme #themeToggle .theme-sun { display: inline; }
+
+@media screen {
+  /* Important layer takes precedence over existing component-specific light finishes. */
+  @layer night {
+    html.dark-theme, .dark-theme body {
+      color-scheme: dark;
+      --night: #121b18; --panel-night: #1d2b25; --raised: #2a3a32;
+      --text-night: #e9efe9; --muted-night: #bccbc1; --edge-night: #52655a;
+      --accent-night: #c6ed86;
+      --ink: var(--text-night); --ink-2: var(--muted-night); --ink-3: var(--muted-night);
+      --paper: var(--night); --sheet: var(--panel-night); --rule: var(--edge-night);
+      --c-ink: var(--text-night); --c-ink-2: var(--muted-night); --c-ink-3: var(--muted-night);
+      --c-green: var(--accent-night); --c-white: var(--panel-night);
+      background: var(--night) !important; color: var(--text-night) !important;
+    }
+    .dark-theme :is(.site-header,.header-inner,.workflow-wrap,.screen,.hero,.hero-copy,.cta-band,
+      .section,.recovery-scene,.bank-desk,.facts,.reply-demo,.technical,.site-footer,.footer-inner) {
+      background: var(--night) !important; color: var(--text-night) !important;
+    }
+    .dark-theme :is(.main-nav,.emergency-strip,.em-panel,.scene-read,.scene-steps,.hero-calc,.calc-in,
+      .calc-out,.calc-rules,.call-pad,.call-quote,.cmp-table,.cmp-bank,.art-inspect,.scam-panel,
+      .lock-item,.shelf,.panel,.card,.mode-switch,.upload-drop,.ws-panel,.ws-nav,.guide-question,
+      .guide-reply,.ws-tool,.bottomnav,details,.faq-plus,th,td) {
+      background: var(--panel-night) !important; color: var(--text-night) !important;
+      border-color: var(--edge-night) !important;
+    }
+    .dark-theme :is(h1,h2,h3,h4,p,label,summary,.brand,.step-label,.field-help,.scene-amount,.hero h1 em,
+      .cmp-heads,.faq-item,.form-field>span,.scam-label):not(.printed-slip *) { color: var(--text-night) !important; }
+    .dark-theme :is(.hero-category,.eyebrow,.calc-big,.desk-label,.section-label):not(.printed-slip *) { color: var(--accent-night) !important; }
+    .dark-theme .hero h1 em::after { background: #395d44 !important; }
+    .dark-theme .receipt-press { background-color: #304936 !important; background-image: none !important; }
+    .dark-theme :is(input,textarea,select,button,.btn,.em-report,.main-nav a,.chip,.step-dot) {
+      color: var(--text-night) !important; background-color: var(--raised) !important;
+      background-image: none !important; border-color: var(--edge-night) !important;
+    }
+    .dark-theme :is(.btn-primary,.quick-start,button.active,button[aria-pressed="true"],.current .step-dot) {
+      color: #152217 !important; background: var(--accent-night) !important;
+    }
+    .dark-theme :is(.btn-primary,button.active,button[aria-pressed="true"]) > span { color: inherit !important; }
+    .dark-theme :is(.btn-danger,.em-call) { background: #733c37 !important; color: #fff !important; }
+    .dark-theme :is(.brand,.reply-grid,.reply-copy,.scam-form,.sleeve-face,.sleeve-label) {
+      background: var(--panel-night) !important; color: var(--text-night) !important;
+    }
+    .dark-theme :is(.desk-field small,.scam-try,.shelf-tab small,.shelf-tab b,.edit-link) { color: var(--muted-night) !important; }
+    .dark-theme :is(.rl-notes .gap,.pb-what small) { color: #f1bb93 !important; }
+    .dark-theme :focus-visible { outline-color: var(--accent-night) !important; }
+  }
+}
