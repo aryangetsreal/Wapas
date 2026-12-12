@@ -2,7 +2,7 @@ import { initWorkspace, openCase, openDemo, openContradictionDemo, openShared, r
   render as renderWorkspace, isOpen as workspaceOpen, draftAvailable, resumeDraft } from "./workspace.js";
 import * as W from "./engine/workspace.js";
 import { initGuide, renderGuide, renderCalc, heroScenes } from "./guide.js";
-import { initRecoveryScene } from "./hero_fx.js?v=press1";
+import { initRecoveryScene } from "./hero_fx.js?v=press2";
 import { initScam, renderScam } from "./scam.js";
 import { initShelf, renderShelf } from "./shelf.js";
 import { initStage } from "./stage.js?v=press2";
@@ -1082,6 +1082,9 @@ function renderI18n() {
   $("#languageNotice").textContent = state.lang === "mr" ? "पुढील मार्गदर्शन इंग्रजीत आहे. हिंदीसाठी भाषा बदला." : "ಮುಂದಿನ ಮಾರ್ಗದರ್ಶನ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿದೆ. ಹಿಂದಿಗಾಗಿ ಭಾಷೆಯನ್ನು ಬದಲಿಸಿ.";
   $$("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
   $$("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  const themeLabel = { en: "Dark mode", hi: "डार्क मोड", mr: "गडद मोड", kn: "ಡಾರ್ಕ್ ಮೋಡ್" }[state.lang];
+  $("#themeToggle").title = themeLabel;
+  $("#themeToggle").setAttribute("aria-label", themeLabel);
   $("#langToggle").value = state.lang;
   $("#langToggle").setAttribute("aria-label", languageLabels[state.lang]);
   renderSizeToggle();
@@ -1643,6 +1646,20 @@ $("#resetCase").onclick = async () => { await forgetCase(); location.reload(); }
 $("#resumeCase").onclick = () => { if ($("#resumeCase").dataset.mode === "draft") resumeDraft(); else void resumeOrIntake(); };
 
 $("#langToggle").onchange = (event) => setLang(event.target.value);
+const themeToggle = $("#themeToggle");
+function applyTheme(dark) {
+  document.documentElement.classList.toggle("dark-theme", dark);
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  $('meta[name="theme-color"]').content = dark ? "#121b18" : "#f5f4ec";
+}
+let savedTheme;
+try { savedTheme = localStorage.getItem("wapas-theme"); } catch { /* Storage is optional. */ }
+applyTheme(savedTheme === "dark");
+themeToggle.onclick = () => {
+  const dark = !document.documentElement.classList.contains("dark-theme");
+  applyTheme(dark);
+  try { localStorage.setItem("wapas-theme", dark ? "dark" : "light"); } catch { /* Session only. */ }
+};
 $("#sizeToggle").onclick = () => setBigText(!bigText());
 const drop = $("#uploadDrop");
 drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("dragging"); });
