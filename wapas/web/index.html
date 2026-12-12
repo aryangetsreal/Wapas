@@ -7,7 +7,7 @@
   <meta name="description" content="Wapas — a rule-based recovery companion for unauthorised UPI and card transactions.">
   <title>Wapas — UPI and card fraud help</title>
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./press.css?v=desk3">
+  <link rel="stylesheet" href="./press.css?v=desk4">
   <link rel="icon" href="./wapas-mark.svg" type="image/svg+xml">
 </head>
 <body id="top" data-screen="act" data-view="landing">
@@ -28,6 +28,12 @@
       <div class="header-actions header-status">
         <span class="privacy-chip" data-i18n="header.privacy">Rule-based guidance</span>
         <button id="sizeToggle" class="lang-switch size-switch quiet" type="button" aria-pressed="false" aria-label="Bigger text" title="Bigger text"><span aria-hidden="true">A<b>A</b></span></button>
+        <button id="themeToggle" class="lang-switch quiet" type="button" aria-label="Dark mode" title="Dark mode" aria-pressed="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path class="theme-moon" d="M20 15.2A8.5 8.5 0 0 1 8.8 4a8.5 8.5 0 1 0 11.2 11.2Z"/>
+            <g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g>
+          </svg>
+        </button>
         <label for="langToggle" class="sr-only">Choose language</label>
         <select id="langToggle" class="lang-switch quiet" aria-label="Choose language">
           <option value="en" lang="en">English</option>
@@ -645,6 +651,6 @@
   <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
   <div class="ws-toast" id="wsToast" role="status" aria-live="polite"></div>
   <pre class="print-area" id="printArea" aria-hidden="true"></pre>
-  <script type="module" src="./app.js?v=desk3"></script>
+  <script type="module" src="./app.js?v=desk4"></script>
 </body>
 </html>

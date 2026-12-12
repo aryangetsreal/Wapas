@@ -423,3 +423,52 @@ body:not([data-view="landing"]) .scroll-line { display: none; }
   .site-header .identity-mark { animation: mark-in .8s cubic-bezier(.34,1.56,.64,1) both; }
   @keyframes mark-in { from { transform: rotate(-90deg) scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
 }
+
+.rupee-field {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; color: #164933;
+}
+#themeToggle { display: inline-grid; place-items: center; flex: none; min-width: 36px; padding-inline: 6px; }
+#themeToggle .theme-sun, .dark-theme #themeToggle .theme-moon { display: none; }
+.dark-theme #themeToggle .theme-sun { display: inline; }
+@media (max-width: 480px) {
+  .site-header .header-actions { gap: 2px; }
+  .site-header #themeToggle, .site-header #langToggle { padding-inline: 3px !important; }
+  .site-header #sizeToggle { padding-inline: 4px !important; min-width: 34px; }
+}
+
+/* Map the whole screen, including dynamically generated case documents and dialogs.
+   Keep printed artwork, user images and already dark bands in their original palette. */
+@media screen and (forced-colors: none) {
+  html.dark-theme {
+    --night-map: invert(1) hue-rotate(180deg);
+    filter: var(--night-map);
+    background: #e4eee9 !important;
+  }
+  html.dark-theme body {
+    --press-stock: #e4eee9;
+    --paper: var(--press-stock);
+    --press-ink: #13241e;
+    background: var(--press-stock) !important;
+  }
+  .dark-theme :is(img,video):not(.receipt-press *,.metal-card *,.chapter-links *,.site-footer *,.em-call *,
+    .cmp-wapas *,.cmp-heads > :last-child *,.quick-bar *,.btn-primary *,.btn-danger *),
+  .dark-theme :is(.receipt-press,.metal-card,.chapter-links,.site-footer,.em-call,
+    .cmp-wapas,.cmp-heads > :last-child,.quick-bar,.btn-primary,.btn-danger) {
+    filter: var(--night-map);
+  }
+  .dark-theme :is(.workflow-wrap,.header-inner,.card,.panel,.calc-out,.art-inspect,.receipt-detail,.call-pad,.scam-form,.ws-panel) {
+    background: #d5e4dd !important;
+  }
+  .dark-theme :is(.mode-switch button.active,.ws-nav-item.active,.shelf-tab[aria-selected="true"]) {
+    background: #9abda5 !important;
+    color: #102219 !important;
+  }
+  .dark-theme .receipt-press {
+    background-color: #244736;
+    background-image: radial-gradient(ellipse at 78% 22%, #42634b, transparent 65%);
+  }
+  .dark-theme .rupee-field { color: #daff92; }
+  .dark-theme .hero h1 em::after { background: #8aba93 !important; }
+  .dark-theme #themeToggle[aria-pressed="true"] { color: #25520c !important; }
+}
